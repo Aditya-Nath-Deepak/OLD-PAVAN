@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Array Operations</h2>
+        <h3>Integer Array</h3>
+        <button class="btn btn-primary" onclick="sortInt()">Sort</button>
+        <button class="btn btn-primary" onclick="searchInt()">Search 5</button>
+        <p id="intResult"></p>
+        
+        <h3>Named Entities Array</h3>
+        <button class="btn btn-primary" onclick="sortNames()">Sort</button>
+        <button class="btn btn-primary" onclick="searchName()">Search "Bob"</button>
+        <p id="nameResult"></p>
+    </div>
+    <script>
+        let intArr = [5, 2, 8, 1, 9];
+        let nameArr = ['Alice', 'Charlie', 'Bob', 'David'];
+        
+        function sortInt() {
+            intArr.sort((a, b) => a - b);
+            document.getElementById('intResult').innerText = 'Sorted: ' + intArr.join(', ');
+        }
+        
+        function searchInt() {
+            let found = intArr.indexOf(5);
+            document.getElementById('intResult').innerText = 'Found 5 at index: ' + found;
+        }
+        
+        function sortNames() {
+            nameArr.sort();
+            document.getElementById('nameResult').innerText = 'Sorted: ' + nameArr.join(', ');
+        }
+        
+        function searchName() {
+            let found = nameArr.indexOf('Bob');
+            document.getElementById('nameResult').innerText = 'Found Bob at index: ' + found;
+        }
+    </script>
+</body>
+</html>

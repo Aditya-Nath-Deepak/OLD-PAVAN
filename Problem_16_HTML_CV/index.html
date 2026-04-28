@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        #video-bg { position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -1; }
+        .content { background: rgba(255,255,255,0.9); padding: 20px; margin: 20px; }
+    </style>
+</head>
+<body>
+    <video id="video-bg" autoplay muted loop>
+        <source src="background.mp4" type="video/mp4">
+    </video>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 content">
+                <h1>John Doe</h1>
+                <p>Email: john@example.com</p>
+                <p>Phone: 1234567890</p>
+            </div>
+            <div class="col-md-6 content">
+                <h2>Education</h2>
+                <p>B.Tech Computer Science</p>
+                <h2>Skills</h2>
+                <p>Java, Python, JavaScript</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 content">
+                <h2>Experience</h2>
+                <p>Software Developer at ABC Company</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

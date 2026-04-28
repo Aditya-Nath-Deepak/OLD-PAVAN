@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial; }
+        header { background: #333; color: white; padding: 15px; text-align: center; }
+        section { max-width: 300px; margin: 20px auto; }
+        table { width: 100%; }
+        input { width: 100%; padding: 10px; font-size: 20px; margin-bottom: 10px; }
+        button { width: 100%; padding: 15px; font-size: 18px; margin: 2px; }
+        footer { background: #333; color: white; padding: 10px; text-align: center; position: fixed; bottom: 0; width: 100%; }
+    </style>
+</head>
+<body>
+    <header><h1>Calculator</h1></header>
+    <section>
+        <input id="display" readonly>
+        <table>
+            <tr>
+                <td><button onclick="append('7')">7</button></td>
+                <td><button onclick="append('8')">8</button></td>
+                <td><button onclick="append('9')">9</button></td>
+                <td><button onclick="append('/')">/</button></td>
+            </tr>
+            <tr>
+                <td><button onclick="append('4')">4</button></td>
+                <td><button onclick="append('5')">5</button></td>
+                <td><button onclick="append('6')">6</button></td>
+                <td><button onclick="append('*')">*</button></td>
+            </tr>
+            <tr>
+                <td><button onclick="append('1')">1</button></td>
+                <td><button onclick="append('2')">2</button></td>
+                <td><button onclick="append('3')">3</button></td>
+                <td><button onclick="append('-')">-</button></td>
+            </tr>
+            <tr>
+                <td><button onclick="append('0')">0</button></td>
+                <td><button onclick="append('%')">%</button></td>
+                <td><button onclick="calculate()">=</button></td>
+                <td><button onclick="append('+')">+</button></td>
+            </tr>
+            <tr>
+                <td colspan="4"><button onclick="clear()">C</button></td>
+            </tr>
+        </table>
+    </section>
+    <footer>Calculator App</footer>
+    <script>
+        function append(val) { document.getElementById('display').value += val; }
+        function clear() { document.getElementById('display').value = ''; }
+        function calculate() {
+            try {
+                document.getElementById('display').value = eval(document.getElementById('display').value);
+            } catch(e) {
+                document.getElementById('display').value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>

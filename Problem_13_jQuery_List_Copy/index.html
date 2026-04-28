@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jQuery List Operations</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    .wrapper {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    select {
+        width: 180px;
+        height: 140px;
+        padding: 5px;
+    }
+
+    button {
+        padding: 8px 14px;
+        cursor: pointer;
+    }
+
+    #container {
+        margin-top: 15px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        min-height: 60px;
+    }
+
+    p {
+        margin: 5px 0;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>jQuery List Operations</h2>
+
+<div class="wrapper">
+    <select id="list1" multiple>
+        <option>Item 1</option>
+        <option>Item 2</option>
+        <option>Item 3</option>
+        <option>Item 4</option>
+        <option>Item 5</option>
+    </select>
+
+    <div>
+        <button id="copy">Copy →</button>
+        <br><br>
+        <button id="remove">← Remove</button>
+    </div>
+
+    <select id="list2" multiple></select>
+</div>
+
+<button id="addElement">Add New Element</button>
+<button id="clearElements">Clear Elements</button>
+
+<div id="container"></div>
+
+<script>
+$(document).ready(function () {
+
+    $('#copy').click(function () {
+        $('#list1 option:selected').each(function () {
+            if ($('#list2 option:contains("' + $(this).text() + '")').length === 0) {
+                $(this).clone().appendTo('#list2');
+            }
+        });
+    });
+
+    $('#remove').click(function () {
+        $('#list2 option:selected').remove();
+    });
+
+    $('#addElement').click(function () {
+        $('<p>')
+            .text('New element added at ' + new Date().toLocaleTimeString())
+            .appendTo('#container');
+    });
+
+    $('#clearElements').click(function () {
+        $('#container').empty();
+    });
+
+});
+</script>
+
+</body>
+</html>

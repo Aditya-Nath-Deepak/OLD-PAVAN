@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "Employee API",
+    "description": "Test Employee REST API"
+  },
+  "item": [
+    {
+      "name": "Add Employee",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"John Doe\", \"email\": \"john@example.com\"}"
+        },
+        "url": "http://localhost:8080/employees"
+      }
+    },
+    {
+      "name": "List Employees",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/employees"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial; margin: 0; }
+        header, footer { background: #333; color: white; padding: 15px; text-align: center; }
+        .board { max-width: 600px; margin: 20px auto; }
+        table { width: 100%; border-collapse: collapse; }
+        td { width: 12.5%; padding-bottom: 12.5%; position: relative; }
+        td:nth-child(odd) { background: #f0d9b5; }
+        td:nth-child(even) { background: #b58863; }
+        tr:nth-child(even) td:nth-child(odd) { background: #b58863; }
+        tr:nth-child(even) td:nth-child(even) { background: #f0d9b5; }
+    </style>
+</head>
+<body>
+    <header><h1>Chessboard</h1></header>
+    <div class="board">
+        <table>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </table>
+    </div>
+    <footer><p>Responsive Chessboard</p></footer>
+</body>
+</html>
